@@ -1,0 +1,1 @@
+This project creates an AI agent to help developers understand and optimise their code for reduced carbon footprint.
