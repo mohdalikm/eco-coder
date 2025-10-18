@@ -13,7 +13,7 @@ The Eco-Coder agent is built on a serverless, event-driven architecture using AW
 - **Event Source (GitHub)**: A pull request event in a GitHub repository triggers the agent.
 - **CI/CD Pipeline (GitHub Actions)**: A workflow that captures the pull request event and invokes the agent.
 - **Agent Entrypoint (Amazon Bedrock Agent Runtime)**: The agent is invoked directly via its secure runtime endpoint. This removes the need for a separate API Gateway or invoker Lambda function.
-- **Orchestrator (Amazon Bedrock Agent)**: The central intelligence of the system. It uses a Large Language Model (LLM) to reason about the task, break it down into steps, and invoke the necessary tools in sequence.
+- **Orchestrator (Amazon Bedrock Agent)**: The central intelligence of the system, built using the **Strands Agents SDK**. It uses an **Anthropic Claude 3** model to reason about the task, break it down into steps, and invoke the necessary tools in sequence.
 - **Tools (AWS Lambda Functions)**: A set of specialized Lambda functions that perform specific tasks, such as running a code analysis, profiling performance, or posting a comment to GitHub.
 
 ## 3. Workflow
@@ -22,11 +22,12 @@ The agent's workflow is initiated by a developer creating a pull request.
 
 1.  **Trigger**: A developer opens a pull request in a configured GitHub repository.
 2.  **Invocation**: A GitHub Action, configured with AWS credentials, directly invokes the Bedrock Agent's runtime endpoint using the AWS SDK. It passes the pull request context as the input payload.
-3.  **Orchestration**: The Bedrock Agent is invoked. Based on its instructions, it determines the sequence of analysis needed:
-    a. **Static Code Analysis**: Invoke the `CodeAnalysis` tool to scan the submitted code using Amazon CodeGuru Reviewer.
-    b. **Performance Profiling**: Invoke the `PerformanceProfiling` tool to run the code in a sandboxed environment and profile its runtime performance with Amazon CodeGuru Profiler.
-    c. **Carbon Estimation**: Once performance data is available, invoke the `CarbonEstimation` tool to calculate the estimated CO2e footprint using the CodeCarbon library.
-    d. **Report Synthesis**: The LLM synthesizes the findings from all tools into a coherent "Green Code Report".
+3.  **Orchestration**: The Bedrock Agent is invoked. Based on its instructions, it determines the sequence of analysis needed. This involves a **differential analysis** to isolate the impact of the pull request:
+    a. **Analyze Base Branch**: The agent first invokes the `PerformanceProfiling` tool on the *base* commit (e.g., the latest commit on the `main` branch).
+    b. **Analyze Head Branch**: It then invokes the `PerformanceProfiling` tool on the *head* commit of the pull request.
+    c. **Static Code Analysis**: Concurrently, it runs the `CodeAnalysis` tool on the new code to check for quality and security issues.
+    d. **Calculate Carbon Delta**: The agent receives performance metrics for both base and head commits. It uses the `CarbonEstimation` tool to calculate the CO2e for each, and then determines the difference, or "delta".
+    e. **Report Synthesis**: The LLM synthesizes all findings—the carbon delta, performance changes, and static analysis results—into a coherent "Green Code Report".
 4.  **Reporting**: The agent invokes the `RepositoryInteraction` tool to post the generated report as a comment on the GitHub pull request.
 5.  **Iteration**: The developer reviews the feedback, refactors the code, and pushes new commits. The process repeats, providing a continuous feedback loop.
 

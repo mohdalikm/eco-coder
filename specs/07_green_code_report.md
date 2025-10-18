@@ -2,7 +2,7 @@
 
 ## 1. Overview
 
-This document specifies the structure and content of the "Green Code Report," which is the primary output of the Eco-Coder agent. The report must be clear, concise, and actionable, providing developers with the insights they need to improve the sustainability of their code.
+This document specifies the structure and content of the "Green Code Report," which is the primary output of the Eco-Coder agent. The report must clearly communicate the **change** in environmental impact introduced by the pull request.
 
 ## 2. Format
 
@@ -10,7 +10,7 @@ The report will be formatted as a Markdown document to be posted as a comment in
 
 ## 3. Structure
 
-The report is divided into several key sections. A marker will be included at the top for easy identification and updates.
+The report is divided into several key sections, focusing on the delta between the base and head branches.
 
 ---
 
@@ -18,73 +18,62 @@ The report is divided into several key sections. A marker will be included at th
 <!-- ECO_CODER_REPORT -->
 🤖 **Eco-Coder Analysis Complete**
 
-Analysis of commit `a1b2c3d` is complete. Here is your Green Code Report:
+Analysis of commit `a1b2c3d` vs. base `f0e9d8c` is complete. Here is your Green Code Report:
 
 ---
 
-### 🌿 Overall Eco-Score: [Grade]
+### 🌿 Overall Impact: Carbon Footprint has Increased
 
-This score provides an at-a-glance summary of the code's environmental performance. The grade (A-F) is derived from a weighted combination of the metrics below.
+These changes are estimated to **increase** the carbon footprint by **+4.2 gCO2e** per 1000 executions.
 
 | Metric               | Result                               | Details                                     |
 | :------------------- | :----------------------------------- | :------------------------------------------ |
-| **Est. Carbon Impact** | 🔴 **High** / 🟡 **Medium** / 🟢 **Low** | [Value] gCO2e per 1000 executions           |
-| **Performance**      | 🔴 **Poor** / 🟡 **Medium** / 🟢 **Good**  | [X] performance bottlenecks identified      |
-| **Code Quality**     | 🔴 **Poor** / 🟡 **Medium** / 🟢 **Good**  | [Y] high/medium severity issues found       |
+| **Carbon Delta**     | 🔺 **Increase**                      | +4.2 gCO2e / 1k executions                  |
+| **Performance**      | 🔻 **Degraded**                      | CPU time increased by 15%                   |
+| **Code Quality**     | 🟢 **Good**                          | No new high/medium severity issues found    |
 
 ---
 
-### 💨 Carbon Footprint Analysis
+### 📊 Comparative Analysis
 
-Based on the performance profile, the changes in this pull request have an estimated carbon footprint of **[Value] grams of CO2 equivalent** per 1000 executions.
-
-This is roughly equivalent to:
-*   Charging a smartphone ~[X] times.
-*   Driving an average gasoline car ~[Y] meters.
-
-*This estimate is based on the measured CPU/Memory consumption during a standardized profiling run in the `[aws_region]` AWS region.*
+| Branch | CPU Time (s) | Memory (MB) | Est. CO2e (g/1k) |
+| :----- | :----------- | :---------- | :--------------- |
+| `main` (base) | 1.20         | 128         | 11.0             |
+| `feat/new-logic` (head) | 1.38         | 130         | 15.2             |
+| **Delta** | **+0.18s**   | **+2MB**    | **+4.2g**        |
 
 ---
 
-### ⚙️ Performance Bottlenecks
+### 💨 Carbon Delta Breakdown
 
-Amazon CodeGuru Profiler has identified the following performance hotspots that are contributing most to the energy consumption:
+The estimated increase of **4.2 grams of CO2 equivalent** is roughly equivalent to:
+*   Charging a smartphone an additional ~1 time.
+*   Driving an average gasoline car an additional ~18 meters.
 
-**1. `functionName()` in `path/to/file.py` (Contributes to X% of CPU time)**
-> **AI Suggestion:** The current implementation uses a nested loop which results in O(n^2) complexity. Consider refactoring this to use a dictionary lookup to achieve O(n) complexity.
+*This estimate is based on the change in measured CPU/Memory consumption between the base and head commits, profiled in the `[aws_region]` AWS region.*
+
+---
+
+### ⚙️ Performance Regressions
+
+The following hotspots in the new code are the primary contributors to the increased CPU time and carbon footprint:
+
+**1. `functionName()` in `path/to/file.py` (Contributes to 80% of the CPU time *increase*)**
+> **AI Suggestion:** The new logic introduced in this function has a higher computational complexity. The previous implementation was more efficient. Consider reverting to the previous approach or using a more optimized algorithm.
 > ```python
-> # Suggested Code Snippet
+> # Suggested Code Snippet for optimization
 > for item in data:
 >   # ... more efficient logic ...
 > ```
 
-**(Additional bottlenecks listed here)**
-
 ---
 
-### Qualitative Analysis
+### ✅ Code Quality Analysis
 
-Amazon CodeGuru Reviewer found the following issues:
+Amazon CodeGuru Reviewer found **1 new low-severity issue**. High and medium severity issues remain unchanged.
 
-**1. [Issue Title] (Severity: [High/Medium/Low])**
-> **Description:** [Brief description of the issue from CodeGuru].
-> **File:** `path/to/file.py`, Line: [Line Number]
-> **AI Suggestion:** [LLM-generated suggestion on how to fix the issue and why it matters for sustainability, e.g., "Fixing this resource leak will prevent unnecessary memory allocation, reducing the application's overall energy footprint over time."].
-
-**(Additional findings listed here)**
+**(Details of new issues listed here)**
 
 ---
 
 *Report generated by Eco-Coder. [Link to Project/Docs]*
-```
-
-## 4. Dynamic Content Details
-
--   **`[Grade]`**: Calculated based on the severity of the findings. For example:
-    -   A: No issues, low carbon impact.
-    -   C: Some medium issues or medium carbon impact.
-    -   F: Critical performance or quality issues, high carbon impact.
--   **`[Value]`**: The numerical outputs from the `CarbonEstimation`, `PerformanceProfiling`, and `CodeAnalysis` tools.
--   **Equivalencies**: The "equivalent to" metrics will be calculated by the Bedrock agent's LLM based on the `co2e_grams` output, using known conversion factors.
--   **AI Suggestions**: The LLM will generate these suggestions by synthesizing the tool outputs. For a performance bottleneck, it will be asked to suggest a more efficient algorithm. For a code quality issue, it will explain the fix and its sustainability benefit.
--   **Code Snippets**: The LLM can generate corrected code snippets to guide the developer.

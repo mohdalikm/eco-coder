@@ -54,7 +54,8 @@ jobs:
               },
               pull_request: {
                 number: context.issue.number,
-                head_sha: sessionId
+                head_sha: context.payload.pull_request.head.sha,
+                base_sha: context.payload.pull_request.base.sha
               }
             };
 
@@ -109,7 +110,8 @@ The `inputText` of the `InvokeAgent` command will be a JSON string containing th
   },
   "pull_request": {
     "number": 42,
-    "head_sha": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0"
+    "head_sha": "a1b2c3d4e5f6a7b8c9d0e1f2a3b4c5d6e7f8a9b0",
+    "base_sha": "f0e9d8c7b6a5f4e3d2c1b0a9f8e7d6c5b4a3f2e1"
   }
 }
 ```
@@ -117,4 +119,5 @@ The `inputText` of the `InvokeAgent` command will be a JSON string containing th
 This payload provides the agent with:
 - The repository owner and name, to identify the project.
 - The pull request number, to know where to post the report.
-- The specific commit SHA to be analyzed.
+- The specific `head_sha` to be analyzed.
+- The `base_sha` to compare against for differential analysis.

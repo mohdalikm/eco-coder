@@ -20,9 +20,10 @@ Each Lambda function will require a corresponding IAM Role with the specific per
 ### 2.2. Amazon Bedrock Agent
 
 -   **Agent Name**: `Eco-Coder`
--   **Foundation Model**: A suitable model available in Bedrock (e.g., Anthropic's Claude).
+-   **Foundation Model**: **Anthropic Claude 3 Sonnet**. This model is chosen for its strong reasoning capabilities and context window.
+-   **Implementation Framework**: The agent's core logic, tool integration, and orchestration will be implemented using the **Strands Agents SDK**.
 -   **Instructions**: The detailed instructions defining the agent's goal and process.
--   **Action Groups**: An action group will be created to contain the definitions of all the tools (Lambda functions) the agent can invoke.
+-   **Action Groups**: An action group will be created via the Strands SDK to contain the definitions of all the tools (Lambda functions) the agent can invoke.
 -   **Agent Alias**: A `prod` alias will be created for the agent to provide a stable endpoint. The ARN of this alias will be used by the GitHub Action's IAM role.
 
 ### 2.3. IAM Roles and Policies
